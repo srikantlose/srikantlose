@@ -214,7 +214,7 @@ const C = {ink:'#1a1c2c',plum:'#5d275d',red:'#b13e53',orange:'#ef7d57',yellow:'#
   dusk:'#8f4d82'};
 const EMAIL = 'https://mail.google.com/mail/?view=cm&fs=1&to=srikaanth0912@gmail.com';
 const LINKEDIN = 'https://www.linkedin.com/in/srikaanth-g-9b6553296';
-const DISCORD = 'srikantlose';  // a username, not a URL: Discord profile links need the numeric user ID
+const DISCORD = 'https://discord.com/users/488287255421648907';
 const GITHUB = 'https://github.com/srikantlose';
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const $ = (s, el = document) => el.querySelector(s);
@@ -600,7 +600,7 @@ const VIEW_HTML = {
     <div class="links">
       <a class="btn" style="--bg:${C.red}" href="${EMAIL}" target="_blank" rel="noopener">EMAIL</a>
       <a class="btn" style="--bg:${C.blue}" href="${LINKEDIN}" target="_blank" rel="noopener">LINKEDIN</a>
-      <button class="btn" id="discord" type="button" style="--bg:${C.dusk}" aria-label="Copy Discord username ${DISCORD}">DISCORD</button>
+      <a class="btn" style="--bg:${C.dusk}" href="${DISCORD}" target="_blank" rel="noopener">DISCORD</a>
       <a class="btn" style="--bg:${C.charcoal}" href="${GITHUB}">GITHUB</a>
     </div>`,
 };
@@ -613,8 +613,7 @@ const DIALOGUE = {
   ],
   contact: [
     'Want to team up, talk security or swap agent ideas? Pick a channel below!',
-    `Email and LinkedIn reach me fastest. On Discord I'm ${DISCORD}: hit the button to copy it.`,
-    'Carrier pigeons are still in beta.',
+    'Email, LinkedIn and Discord (srikantlose) reach me fastest. Carrier pigeons are still in beta.',
   ],
 };
 
@@ -669,13 +668,6 @@ function open(i, sfx = true) {
   panel.querySelectorAll('[data-icon]').forEach(c => iconInto(c, SP.projects[+c.dataset.icon].icon, 4));
   panel.querySelectorAll('[data-badge]').forEach(c => iconInto(c, SP.certs[+c.dataset.badge].icon, 4));
   panel.querySelectorAll('.mon, .badge, .items button, .links .btn').forEach(el => el.addEventListener('pointerenter', () => Sound.move()));
-  if (id === 'contact') {
-    $('#discord').addEventListener('click', () => {
-      // Show the name straight away: the clipboard call can stay pending (or fail) without a prompt.
-      Sound.select(); say('DISCORD: ' + DISCORD.toUpperCase());
-      if (navigator.clipboard) navigator.clipboard.writeText(DISCORD).then(() => say('COPIED! DISCORD: ' + DISCORD.toUpperCase()), () => {});
-    });
-  }
   if (id === 'bag') {
     panel.querySelectorAll('[data-p]').forEach(b => b.addEventListener('click', () => setPocket(+b.dataset.p)));
     panel.querySelectorAll('[data-item]').forEach(b => {

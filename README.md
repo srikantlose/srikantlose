@@ -4,7 +4,7 @@
 
 <img src="assets/dialog.svg" width="100%" alt="Hi there! I'm Srikaanth, a CS student specializing in cybersecurity. I break systems so I can build them safer. I also build with AI/ML and full-stack web dev. Right now I'm exploring agentic AI and applied cryptography. Let's talk!">
 
-<a href="https://mail.google.com/mail/?view=cm&fs=1&to=srikaanth0912@gmail.com"><img src="assets/btn-email.svg" height="52" alt="Email"></a>&nbsp;<a href="https://www.linkedin.com/in/srikaanth-g-9b6553296"><img src="assets/btn-linkedin.svg" height="52" alt="LinkedIn"></a>&nbsp;<a href="https://srikantlose.github.io/srikantlose/#contact"><img src="assets/btn-discord.svg" height="52" alt="Discord: srikantlose"></a>&nbsp;<a href="https://srikantlose.github.io/srikantlose/"><img src="assets/btn-play.svg" height="52" alt="Press start: play the interactive version of this profile"></a>
+<a href="https://mail.google.com/mail/?view=cm&fs=1&to=srikaanth0912@gmail.com"><img src="assets/btn-email.svg" height="52" alt="Email"></a>&nbsp;<a href="https://www.linkedin.com/in/srikaanth-g-9b6553296"><img src="assets/btn-linkedin.svg" height="52" alt="LinkedIn"></a>&nbsp;<a href="https://discord.com/users/488287255421648907"><img src="assets/btn-discord.svg" height="52" alt="Discord: srikantlose"></a>&nbsp;<a href="https://srikantlose.github.io/srikantlose/"><img src="assets/btn-play.svg" height="52" alt="Press start: play the interactive version of this profile"></a>
 
 <sub><b>▲ PRESS START</b> opens the playable version: a pixel world that reacts to your cursor, menus you can drive with the keyboard, and chiptune bleeps.</sub>
 
@@ -81,7 +81,7 @@
 <br>
 
 > **SRIKAANTH:** Great timing! I've worked as a **Software Engineer Intern at GS3 Software** on distributed-systems reliability and payment-gateway concurrency, and I'm studying **CSE (Cybersecurity) at MSRIT** with an **8.88 CGPA**.
-> The fastest way to reach me is [LinkedIn](https://www.linkedin.com/in/srikaanth-g-9b6553296), [email](https://mail.google.com/mail/?view=cm&fs=1&to=srikaanth0912@gmail.com) or Discord, where I'm `srikantlose`.
+> The fastest way to reach me is [LinkedIn](https://www.linkedin.com/in/srikaanth-g-9b6553296), [email](https://mail.google.com/mail/?view=cm&fs=1&to=srikaanth0912@gmail.com) or [Discord](https://discord.com/users/488287255421648907) (`srikantlose`).
 
 </details>
 
