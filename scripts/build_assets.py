@@ -489,6 +489,16 @@ BRIEFCASE = [
     "KBBBBBBBBBK",
     "KKKKKKKKKKK",
 ]
+DISCORD_FACE = [
+    ".KKK....KKK.",
+    "KWWWKKKKWWWK",
+    "KWWWWWWWWWWK",
+    "KWWKKWWKKWWK",
+    "KWWKKWWKKWWK",
+    "KWWWWWWWWWWK",
+    "KWWWKKKKWWWK",
+    ".KKK....KKK.",
+]
 GAMEPAD = [
     ".KKKKKKKKKKK.",
     "KWWWWWWWWWWWK",
@@ -1240,6 +1250,7 @@ def main():
     build_button("btn-email.svg", "EMAIL", ENVELOPE, {"K": INK, "W": WHITE}, RED, PLUM)
     build_button("btn-linkedin.svg", "LINKEDIN", BRIEFCASE,
                  {"K": INK, "B": BROWN, "Y": YELLOW}, BLUE, NAVY)
+    build_button("btn-discord.svg", "DISCORD", DISCORD_FACE, {"K": INK, "W": WHITE}, DUSK, PLUM)
     build_button("btn-play.svg", "PRESS START", GAMEPAD,
                  {"K": INK, "W": WHITE, "R": RED}, GREEN, TEAL)
     build_card()
