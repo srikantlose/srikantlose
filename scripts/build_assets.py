@@ -376,22 +376,56 @@ TUFT = ["L..L..L", "LL.L.LL", ".LLGLL."]
 FLOWER = [".F.", "FCF", ".F.", ".G."]
 SPARKLE = ["..W..", "..W..", "WWWWW", "..W..", "..W.."]
 
-SHIELD = [
-    "FFFFFFFFFFFFFF",
-    "FfFFFFFFFFFFFF",
-    "FfFFFFWWFFFFFF",
-    "FfFFFWFFWFFFFF",
-    "FfFFWWWWWWFFFF",
-    "FfFFWWKKWWFFFF",
-    "FfFFWWKKWWFFFF",
-    "FfFFWWWWWWFFFF",
-    ".FfFFFFFFFFFF.",
-    ".FFfFFFFFFFFF.",
-    "..FFFFFFFFFF..",
-    "...FFFFFFFF...",
-    "....FFFFFF....",
-    ".....FFFF.....",
-    "......FF......",
+# Seven rungs, one per quantization level (F16 at the top, Q2_K at the
+# bottom), with a pointer at the Q5_K_M safety floor.
+LADDER = [
+    "NN......NN....",
+    "NNCCCCCCNN....",
+    "NN......NN....",
+    "NNggggggNN....",
+    "NN......NN....",
+    "NNGGGGGGNN...W",
+    "NN......NN..WW",
+    "NNYYYYYYNN.WWW",
+    "NN......NN..WW",
+    "NNyyyyyyNN...W",
+    "NN......NN....",
+    "NNOOOOOONN....",
+    "NN......NN....",
+    "NNRRRRRRNN....",
+    "NN......NN....",
+]
+BOOK = [
+    ".WWWW....WWWW.",
+    "WWWWWW..WWWWWW",
+    "WSSSWWDDWSSSWW",
+    "WWWWWWDDWWWWWW",
+    "WSSSSWDDWSSSSW",
+    "WWWWWWDDWWWWWW",
+    "WSSSWWDDWSSWWW",
+    "WWWWWWDDWWWWWW",
+    "WSSSSWDDWSSSSW",
+    "WWWWWWDDWWWWWW",
+    "BBBBBBBBBBBBBB",
+    ".BBBBBBBBBFFB.",
+    "..........FF..",
+]
+LIGHTHOUSE = [
+    "......RR......",
+    ".....RRRR.....",
+    "YY..DYYYYD..YY",
+    "..YYDYWWYDYY..",
+    "...DDDDDDDD...",
+    ".....RRRR.....",
+    ".....RRRR.....",
+    ".....WWWW.....",
+    "....WWWWWW....",
+    "....RRRRRR....",
+    "....RRRRRR....",
+    "....WWWWWW....",
+    "...SSSSSSSS...",
+    "dCCSSSSSSSSCCd",
+    "BBBBBBBBBBBBBB",
 ]
 SIGNPOST = [
     "......NN......",
@@ -408,22 +442,6 @@ SIGNPOST = [
     "....GGGGGG....",
     "..GGgGGGGgGG..",
 ]
-TV = [
-    "...K......K...",
-    "....K....K....",
-    ".....K..K.....",
-    "DDDDDDDDDDDDDD",
-    "DCCCCCCCCCCDSD",
-    "DCCWCCCCCCCDDD",
-    "DCCCCRCCCCCDSD",
-    "DCCCCRRCCCCDDD",
-    "DCCCCRRRCCCDSD",
-    "DCCCCRRCCCCDDD",
-    "DCCCCRCCCCCDDD",
-    "DCCCCCCCCCCDDD",
-    "DDDDDDDDDDDDDD",
-    ".DD........DD.",
-]
 HEART = [
     "..RRR....RRR..",
     ".RRRRR..RRRRR.",
@@ -437,22 +455,6 @@ HEART = [
     "....RRRRRR....",
     ".....RRRR.....",
     "......RR......",
-]
-TEMPLE = [
-    "......NOO.....",
-    "......NOO.....",
-    "......N.......",
-    "......RR......",
-    ".....RRRR.....",
-    "....RRRRRR....",
-    "...RRRRRRRR...",
-    ".WWWWWWWWWWWW.",
-    "..YYYYYYYYYY..",
-    "..YDYYDDYYDY..",
-    "..YDYYDDYYDY..",
-    "..YYYYDDYYYY..",
-    ".SSSSSSSSSSSS.",
-    "SSSSSSSSSSSSSS",
 ]
 FLOPPY = [
     "BBSSSSSSSBB",
@@ -507,6 +509,25 @@ def moon_icon():
             if (x, y) in {(3, 5), (2, 8), (4, 10), (6, 12)}:
                 return "y"
             return "Y" if x > 1 else "W"
+        return None
+    return shape(14, 14, fn)
+
+
+def magnifier_icon():
+    """Magnifying glass over a trail of footprints."""
+    steps = {(3, 6), (3, 7), (5, 4), (5, 5), (7, 2), (7, 3)}
+    glint = {(2, 3), (2, 4), (3, 2)}
+
+    def fn(x, y):
+        d = math.hypot(x + 0.5 - 5.5, y + 0.5 - 5.5)
+        if d <= 4.3:
+            if (x, y) in steps:
+                return "K"
+            return "W" if (x, y) in glint else "d"
+        if d <= 5.7:
+            return "D" if x + y > 12 else "S"
+        if x >= 9 and y >= 9 and abs(x - y) <= 1:
+            return "N"
         return None
     return shape(14, 14, fn)
 
@@ -971,37 +992,38 @@ def build_header(name, title, sub, accent, icon, icon_pal, icon_scale=3):
 
 
 GH = "https://github.com/srikantlose/"
+# Mirrors the pinned repos on the GitHub profile, in pin order.
 PROJECTS = [
-    dict(slug="sentinelai", name="SENTINEL AI", icon=SHIELD, accent=RED, repo=GH + "SentinelAI",
-         blurb="Real-time network intrusion detection for botnet traffic: Scapy packet capture, "
-               "ML flow classification and SHAP explanations for every flag.",
-         desc=["REAL-TIME BOTNET", "DETECTION (NIDS)"],
-         chips=[("PYTHON", WHITE, INK), ("SEC", RED, WHITE), ("AI", PLUM, WHITE)]),
-    dict(slug="cheaproute", name="CHEAPROUTE", icon=SIGNPOST, accent=ORANGE, repo=GH + "cheaproute-agent",
-         blurb="AMD Developer Hackathon ACT II, Track 1. Answers with a small local Gemma model "
-               "and only escalates to the cloud when confidence drops.",
-         desc=["TOKEN-EFFICIENT LLM", "ROUTING AGENT"],
-         chips=[("PYTHON", WHITE, INK), ("AI", PLUM, WHITE), ("AGENT", ORANGE, INK)]),
-    dict(slug="fourtakes", name="FOURTAKES", icon=TV, accent=CYAN, repo=GH + "fourtakes",
-         blurb="AMD Developer Hackathon ACT II, Track 2. Captions short videos in four voices: "
-               "formal, sarcastic, techie and non-techie humour.",
-         desc=["VIDEO CAPTIONS IN 4", "DISTINCT VOICES"],
-         chips=[("PYTHON", WHITE, INK), ("AI", PLUM, WHITE), ("VISION", CYAN, INK)]),
-    dict(slug="penumbra", name="PENUMBRA", icon=None, accent=YELLOW, repo=GH + "Penumbra",
-         blurb="A chess platform mapping the solved frontier of chess. The Fog Index measures how "
-               "unsolved a position is; engines and community compute push it back.",
-         desc=["MAPPING THE SOLVED", "FRONTIER OF CHESS"],
-         chips=[("TYPESCRIPT", WHITE, INK), ("RUST", ORANGE, INK), ("WEB", BLUE, WHITE)]),
+    dict(slug="quantroute", name="QUANTROUTE", icon=LADDER, accent=CYAN, repo=GH + "quant-precision-router",
+         blurb="Runs one LLM at seven GGUF quantization levels and serves each prompt at the "
+               "cheapest one that stays accurate and safe, measured over 14k graded runs.",
+         desc=["CHEAPEST SAFE QUANT", "LEVEL FOR EACH PROMPT"],
+         chips=[("PYTHON", WHITE, INK), ("AI", PLUM, WHITE), ("LLM", CYAN, INK)]),
+    dict(slug="gyaanguru", name="GYAANGURU", icon=BOOK, accent=YELLOW, repo=GH + "gyaanguru",
+         blurb="Turns a learning goal into a week-by-week roadmap, optionally built on a real NSQF "
+               "qualification, with notes, quizzes and an AI mentor.",
+         desc=["AI LEARNING ROADMAPS", "ON REAL NSQF LEVELS"],
+         chips=[("TYPESCRIPT", WHITE, INK), ("AI", PLUM, WHITE), ("WEB", BLUE, WHITE)]),
     dict(slug="sanjeevani", name="SANJEEVANI", icon=HEART, accent=LIME, repo=GH + "ProjectSanjeevani",
          blurb="Final-year project: spots road accidents in traffic-camera footage within seconds "
                "and drives a golden-hour emergency response.",
          desc=["AI ACCIDENT DETECTION", "+ GOLDEN-HOUR RESPONSE"],
          chips=[("PYTHON", WHITE, INK), ("AI", PLUM, WHITE), ("CV", TEAL, WHITE)]),
-    dict(slug="devyatra", name="DEVYATRA", icon=TEMPLE, accent=SKY, repo=GH + "DevYatra",
-         blurb="AI crowd management for Gujarat's pilgrimage sites, submitted to GUJCOST: crowd "
-               "density vision, virtual queues and emergency alerts.",
-         desc=["AI CROWD MANAGEMENT", "FOR PILGRIMAGE SITES"],
-         chips=[("TYPESCRIPT", WHITE, INK), ("AI", PLUM, WHITE), ("WEB", BLUE, WHITE)]),
+    dict(slug="cheaproute", name="CHEAPROUTE", icon=SIGNPOST, accent=ORANGE, repo=GH + "cheaproute-agent",
+         blurb="AMD Developer Hackathon ACT II, Track 1. Answers with a small local Gemma model "
+               "and only escalates to the cloud when confidence drops.",
+         desc=["TOKEN-EFFICIENT LLM", "ROUTING AGENT"],
+         chips=[("PYTHON", WHITE, INK), ("AI", PLUM, WHITE), ("AGENT", ORANGE, INK)]),
+    dict(slug="oceanping", name="OCEANPING", icon=LIGHTHOUSE, accent=SKY, repo=GH + "OceanPing",
+         blurb="Smart India Hackathon 2025. Checks citizen reports from the Chennai coast against "
+               "tide gauges, satellites and advisories, then issues verified alerts.",
+         desc=["COASTAL HAZARD ALERTS", "FOR THE CHENNAI COAST"],
+         chips=[("PYTHON", WHITE, INK), ("AI", PLUM, WHITE), ("GEO", TEAL, WHITE)]),
+    dict(slug="retrace", name="RETRACE", icon=magnifier_icon(), accent=RED, repo=GH + "retrace",
+         blurb="A local DFIR workbench: hash-chained chain of custody, 13 artifact analyzers, "
+               "MITRE ATT&CK correlation and NIST SP 800-61 incident reports.",
+         desc=["RETRACE EVERY STEP", "OF AN INTRUSION"],
+         chips=[("PYTHON", WHITE, INK), ("SEC", RED, WHITE), ("DFIR", YELLOW, INK)]),
 ]
 
 

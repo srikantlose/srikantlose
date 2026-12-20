@@ -17,13 +17,13 @@
 <img src="assets/header-party.svg" width="100%" alt="Party: pinned projects. Click one to inspect.">
 
 <p align="center">
-<a href="https://github.com/srikantlose/SentinelAI"><img src="assets/party-sentinelai.svg" width="49%" alt="Sentinel AI: real-time botnet detection (NIDS). Python, security, AI."></a> <a href="https://github.com/srikantlose/cheaproute-agent"><img src="assets/party-cheaproute.svg" width="49%" alt="CheapRoute: token-efficient LLM routing agent. Python, AI, agent."></a>
+<a href="https://github.com/srikantlose/quant-precision-router"><img src="assets/party-quantroute.svg" width="49%" alt="QuantRoute: the cheapest safe quantization level for each LLM prompt. Python, AI, LLM."></a> <a href="https://github.com/srikantlose/gyaanguru"><img src="assets/party-gyaanguru.svg" width="49%" alt="GyaanGuru: AI learning roadmaps on real NSQF levels. TypeScript, AI, web."></a>
 </p>
 <p align="center">
-<a href="https://github.com/srikantlose/fourtakes"><img src="assets/party-fourtakes.svg" width="49%" alt="FourTakes: video captions in four distinct voices. Python, AI, vision."></a> <a href="https://github.com/srikantlose/Penumbra"><img src="assets/party-penumbra.svg" width="49%" alt="Penumbra: mapping the solved frontier of chess. TypeScript, Rust, web."></a>
+<a href="https://github.com/srikantlose/ProjectSanjeevani"><img src="assets/party-sanjeevani.svg" width="49%" alt="Sanjeevani: AI accident detection and golden-hour response. Python, AI, computer vision."></a> <a href="https://github.com/srikantlose/cheaproute-agent"><img src="assets/party-cheaproute.svg" width="49%" alt="CheapRoute: token-efficient LLM routing agent. Python, AI, agent."></a>
 </p>
 <p align="center">
-<a href="https://github.com/srikantlose/ProjectSanjeevani"><img src="assets/party-sanjeevani.svg" width="49%" alt="Sanjeevani: AI accident detection and golden-hour response. Python, AI, computer vision."></a> <a href="https://github.com/srikantlose/DevYatra"><img src="assets/party-devyatra.svg" width="49%" alt="DevYatra: AI crowd management for pilgrimage sites. TypeScript, AI, web."></a>
+<a href="https://github.com/srikantlose/OceanPing"><img src="assets/party-oceanping.svg" width="49%" alt="OceanPing: coastal hazard alerts for the Chennai coast. Python, AI, geospatial."></a> <a href="https://github.com/srikantlose/retrace"><img src="assets/party-retrace.svg" width="49%" alt="Retrace: a DFIR workbench that retraces every step of an intrusion. Python, security, digital forensics."></a>
 </p>
 
 <br>
