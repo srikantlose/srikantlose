@@ -1051,7 +1051,10 @@ def build_party_card(i, p):
         cx += w + 8
     for j, line in enumerate(p["desc"]):
         s.add(s.text(line, 124, 86 + j * 20, 2, SILVER if j else WHITE))
-    s.save(f"party-{p['slug']}.svg")
+    # The card number is in the file name so that reordering gives every moved
+    # card a new URL. Browsers cache README images, and a reused name can keep
+    # showing a card's old number.
+    s.save(f"party-{i + 1}-{p['slug']}.svg")
 
 
 CERTS = [
@@ -1244,6 +1247,8 @@ def main():
                  outline(BOT[3:10]), {**BOT_PAL, "K": INK})
     build_header("header-save.svg", "SAVE DATA", "LIVE GITHUB STATS ◆ UPDATED DAILY", CYAN,
                  outline(FLOPPY), {"K": INK, "B": BLUE, "S": SILVER, "W": WHITE})
+    for old in OUT.glob("party-*.svg"):  # drop cards left over from an earlier order
+        old.unlink()
     for i, p in enumerate(PROJECTS):
         build_party_card(i, p)
     build_badges()
